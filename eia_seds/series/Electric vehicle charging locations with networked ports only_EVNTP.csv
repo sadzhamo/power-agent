@@ -1,0 +1,10 @@
+period,seriesId,seriesDescription,stateId,stateDescription,value,unit
+2015,EVNTP,Electric vehicle charging locations with networked ports only,AZ,Arizona,329.0,Number
+2016,EVNTP,Electric vehicle charging locations with networked ports only,AZ,Arizona,380.0,Number
+2017,EVNTP,Electric vehicle charging locations with networked ports only,AZ,Arizona,421.0,Number
+2018,EVNTP,Electric vehicle charging locations with networked ports only,AZ,Arizona,464.0,Number
+2019,EVNTP,Electric vehicle charging locations with networked ports only,AZ,Arizona,459.0,Number
+2020,EVNTP,Electric vehicle charging locations with networked ports only,AZ,Arizona,483.0,Number
+2021,EVNTP,Electric vehicle charging locations with networked ports only,AZ,Arizona,699.0,Number
+2022,EVNTP,Electric vehicle charging locations with networked ports only,AZ,Arizona,883.0,Number
+2023,EVNTP,Electric vehicle charging locations with networked ports only,AZ,Arizona,1075.0,Number
