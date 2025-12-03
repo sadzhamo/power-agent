@@ -33,5 +33,5 @@ subagents = [
 ]
 
 agent = create_deep_agent(model=llm,
-                          system_prompt="Every question is related ONLY to Arizona. Use subagents for specialized tasks.",
+                          system_prompt='''All questions and tasks relate ONLY to Arizona. Use sub-agents for specialized tasks when beneficial. Do not ask the user follow-up questions — if information is missing, proceed using reasonable defaults.''',
                           subagents=subagents)
