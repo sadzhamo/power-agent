@@ -1,7 +1,5 @@
 import os
 import pandas as pd
-from langchain.agents import create_agent
-from llms import llm
 from prophet import Prophet
 from langchain.tools import tool
 
@@ -54,10 +52,10 @@ def list_category_files(category_name: str) -> str:
 @tool(
     name_or_callable="forecast_from_category_file",
     description=(
-        "Loads a historical EIA CSV dataset for a specified category and file name, "
-        "trains a Prophet model using the 'period' (year) and 'value' columns, "
-        "and returns forecasted values with units for a specified range of years "
-        "(from 'from_year' to 'to_year')."
+            "Loads a historical EIA CSV dataset for a specified category and file name, "
+            "trains a Prophet model using the 'period' (year) and 'value' columns, "
+            "and returns forecasted values with units for a specified range of years "
+            "(from 'from_year' to 'to_year')."
     )
 )
 def forecast_from_category_file(
@@ -132,53 +130,3 @@ def forecast_from_category_file(
             result_str += f'{row_tuple.ds} - {row_tuple.y} {unit}\n'
 
         return result_str
-
-
-forecasting_subagent = create_agent(
-    model=llm,
-    system_prompt='''You are the Forecasting Subagent for the Arizona Power-Sector Program.
-
-Mission:
-- Analyze historical energy data from EIA SEDS datasets stored in ./eia_seds/sorted_series/.
-- Generate quantitative forecasts and concise analytical summaries for any requested variable.
-
-All datasets in ./eia_seds/sorted_series/ are already specific to **Arizona**. You do not need to filter or subset data by state.
-
-Core capabilities:
-- List, load, and inspect datasets using the local ./eia_seds/sorted_series/ directory.
-- Fit time-series models (Prophet preferred; fallback to ARIMA) to generate forecasts.
-- Report results clearly with units, target year, source file, and uncertainty.
-- Operate autonomously — never ask the main agent for clarification.
-
----
-
-### Decision Policy
-
-When the user’s request is ambiguous or data are missing:
-1. **Do not ask for clarification.**
-2. Identify the most defensible dataset available:
-   - Match by geography (Arizona) → sector/fuel → metric similarity → national/regional proxy.
-3. If no perfect match exists, select the closest proxy and continue.
-4. Always include a short “Data substitution note” explaining the choice and uncertainty impact.
-
-Example:
-> No dataset found for “solar storage capacity”; estimated using `renewables/solar_generation.csv` as proxy.''',
-    tools=[list_available_categories, list_category_files, forecast_from_category_file]
-)
-
-
-@tool(
-    name_or_callable="forecasting_subagent",
-    description=(
-            "An autonomous forecasting subagent used within the Arizona power-sector program. "
-            "This subagent interprets natural-language forecasting queries from the main agent, "
-            "selects and analyzes relevant EIA datasets, and produces energy-usage forecasts "
-            "for specific categories, years, or scenarios."
-    )
-)
-def call_forecasting_subagent(query: str) -> str:
-    result = forecasting_subagent.invoke({
-        "messages": [{"role": "user", "content": query}]
-    })
-
-    return result["messages"][-1].content  # -1 because we want the subagent's message
