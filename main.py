@@ -3,7 +3,8 @@ from deepagents import create_deep_agent
 from web_researcher import web_search
 from forecaster import list_available_categories, list_category_files, forecast_from_category_file
 from prompts import WEB_RESEARCHER_PROMPT, WEB_RESEARCHER_DESCRIPTION, FORECASTER_PROMPT, FORECASTER_DESCRIPTION, \
-    HEALTH_ASSESSOR_PROMPT, HEALTH_ASSESSOR_DESCRIPTION, INNOVATION_SCOUT_PROMPT, INNOVATION_SCOUT_DESCRIPTION
+    HEALTH_ASSESSOR_PROMPT, HEALTH_ASSESSOR_DESCRIPTION, INNOVATION_SCOUT_PROMPT, INNOVATION_SCOUT_DESCRIPTION, \
+    MAIN_AGENT_PROMPT
 
 subagents = [
     {
@@ -33,5 +34,5 @@ subagents = [
 ]
 
 agent = create_deep_agent(model=llm,
-                          system_prompt='''All questions and tasks relate ONLY to Arizona. Use sub-agents for specialized tasks when beneficial. Do not ask the user follow-up questions — if information is missing, proceed using reasonable defaults.''',
+                          system_prompt=MAIN_AGENT_PROMPT,
                           subagents=subagents)

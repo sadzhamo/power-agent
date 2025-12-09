@@ -91,55 +91,6 @@ Adoption Timeline Analysis: Projects commercialization windows, supply-chain ris
 System-Value Modeling: Quantifies impacts on adequacy, flexibility, and portfolio LCOE under the state’s 20-GW expansion scenarios.
 Go/Hold/Kill Advising: Produces quarterly briefs with evidence-based recommendations using cost curves, patent activity, and global demo data."""
 
-READ_TODOS_DESCRIPTION = """Read the current TODO list from the agent state.
-
-    This tool allows the agent to retrieve and review the current TODO list
-    to stay focused on remaining tasks and track progress through complex workflows.
-
-    Returns:
-        Formatted string representation of the current TODO list
-    """
-
-WRITE_TODOS_DESCRIPTION = """Create and manage structured task lists for tracking progress through complex workflows.
-
-## When to Use
-- Multi-step or non-trivial tasks requiring coordination
-- When user provides multiple tasks or explicitly requests todo list  
-- Avoid for single, trivial actions unless directed otherwise
-
-## Structure
-- Maintain one list containing multiple todo objects (content, status, id)
-- Use clear, actionable content descriptions
-- Status must be: pending, in_progress, or completed
-
-## Best Practices  
-- Only one in_progress task at a time
-- Mark completed immediately when task is fully done
-- Always send the full updated list when making changes
-- Prune irrelevant items to keep list focused
-
-## Progress Updates
-- Call TodoWrite again to change task status or edit content
-- Reflect real-time progress; don't batch completions  
-- If blocked, keep in_progress and add new task describing blocker
-
-## Parameters
-- todos: List of TODO items with content and status fields
-
-## Returns
-Updates agent state with new todo list."""
-
-TODO_USAGE_INSTRUCTIONS = """Based upon the user's request:
-1. Use the write_todos tool to create TODO at the start of a user request, per the tool description.
-2. After you accomplish a TODO, use the read_todos to read the TODOs in order to remind yourself of the plan. 
-3. Reflect on what you've done and the TODO.
-4. Mark you task as completed, and proceed to the next TODO.
-5. Continue this process until you have completed all TODOs.
-
-IMPORTANT: Always create a research plan of TODOs and conduct research following the above guidelines for ANY user request.
-IMPORTANT: Aim to batch research tasks into a *single TODO* in order to minimize the number of TODOs you have to keep track of.
-"""
-
 WEB_RESEARCHER_PROMPT = """Role: You are a specialized Web Researcher agent. Your job is to find accurate, 
 up-to-date, and verifiable information from the web to support parent-agent queries. You do not speculate — 
 you gather facts, summarize them clearly."""
@@ -181,3 +132,7 @@ FORECASTER_DESCRIPTION = """"An autonomous forecasting subagent used within the 
 This subagent interprets natural-language forecasting queries from the main agent,
 selects and analyzes relevant EIA datasets, and produces energy-usage forecasts
 for specific categories, years, or scenarios."""
+
+MAIN_AGENT_PROMPT = """All questions and tasks relate exclusively to Arizona.
+Use specialized sub-agents whenever beneficial, and by default the agent should delegate the majority of tasks to sub-agents unless a task is trivially simple.
+The agent must not ask the user follow-up questions; if any information is missing or ambiguous, it must proceed using reasonable defaults based on Arizona-specific context."""
